@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonrisa | High-End Dental Clinic</title>
+    
+    <!-- Google Fonts: Outfit (modern sans) y Playfair Display (elegant serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons para iconos finos y elegantes -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            /* Colores de lujo oscuro */
+            --bg-base: #020308;
+            --bg-surface: rgba(255, 255, 255, 0.02);
+            --bg-surface-hover: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.06);
+            --border-glow: rgba(229, 196, 148, 0.3);
+            
+            /* Acentos */
+            --accent-gold: #E5C494; /* Lujo, exclusividad */
+            --accent-cyan: #00D5FF; /* Tecnología, higiene */
+            
+            /* Textos */
+            --text-pure: #FFFFFF;
+            --text-main: #E2E4E9;
+            --text-muted: #8A8F9E;
+            
+            /* Variables de diseño */
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --cursor-size: 10px;
+        }
+
+        /* RESET & BASE */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            /* Ocultar el cursor default para usar el custom */
+            cursor: none; 
+            line-height: 1.6;
+        }
+
+        /* CUSTOM CURSOR */
+        .cursor-dot {
+            position: fixed;
+            top: 0; left: 0;
+            width: var(--cursor-size);
+            height: var(--cursor-size);
+            background-color: var(--accent-gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+        }
+        .cursor-outline {
+            position: fixed;
+            top: 0; left: 0;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent-gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, border-color 0.3s, transform 0.1s ease-out;
+        }
+
+        body.hovering .cursor-dot {
+            width: 5px; height: 5px; background-color: var(--accent-cyan);
+        }
+        body.hovering .cursor-outline {
+            width: 80px; height: 80px; border-color: var(--accent-cyan); background: rgba(0, 213, 255, 0.05); backdrop-filter: blur(2px);
+        }
+
+        /* TIPOGRAFÍA */
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+        .italic-gold {
+            font-style: italic;
+            color: var(--accent-gold);
+        }
+
+        a { text-decoration: none; color: inherit; cursor: none; }
+        ul { list-style: none; }
+
+        /* EFECTOS AMBIENTALES (GLOW ORBS) */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+            animation: float-orb 20s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--accent-cyan) 0%, transparent 70%);
+            top: -200px; left: -200px;
+        }
+        .orb-2 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, var(--accent-gold) 0%, transparent 70%);
+            bottom: -100px; right: 10%;
+            animation-delay: -5s;
+        }
+        .orb-3 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #2a0845 0%, transparent 70%);
+            top: 40%; left: 30%;
+            animation-duration: 25s;
+        }
+
+        @keyframes float-orb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 80px) scale(1.1); }
+            100% { transform: translate(-30px, -40px) scale(0.9); }
+        }
+
+        /* COMPONENTES */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        section { padding: 8rem 0; position: relative; }
+
+        /* BOTONES EXCLUSIVOS */
+        .btn-luxury {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            color: var(--text-pure);
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(229, 196, 148, 0.4), transparent);
+            transition: var(--transition);
+        }
+        .btn-luxury i { font-size: 1.2rem; transition: transform 0.3s; }
+        
+        .btn-luxury:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(229, 196, 148, 0.2);
+        }
+        .btn-luxury:hover::before { left: 100%; transition: 0.7s; }
+        .btn-luxury:hover i { transform: translateX(5px); color: var(--accent-gold); }
+
+        /* REVEAL ANIMATIONS */
+        .fade-up { opacity: 0; transform: translateY(40px); transition: 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        
+        .reveal-text { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%); opacity: 0; transform: translateY(20px); transition: 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-text.visible { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; transform: translateY(0); }
+
+        /* HEADER NUMINOSO */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 2rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            transition: all 0.6s ease;
+        }
+        header.scrolled {
+            padding: 1rem 5%;
+            background: rgba(2, 3, 8, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--text-pure);
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .logo i { color: var(--accent-gold); font-size: 2rem; }
+        
+        .nav-links { display: flex; gap: 3rem; }
+        .nav-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0%; height: 1px; background: var(--accent-cyan); transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--text-pure); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* HERO EXPLOSIVO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+        }
+        .hero-content {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-label {
+            display: inline-flex;
+            align-items: center; gap: 1rem;
+            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 4px;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+        .hero-label::before { content: ''; width: 40px; height: 1px; background: var(--accent-gold); }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 7vw, 7rem);
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 2rem;
+        }
+        .hero-desc {
+            font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 500px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+        .hero-image {
+            position: absolute;
+            top: 50%; right: 5%;
+            transform: translateY(-50%);
+            width: 45%; height: 70vh;
+            border-radius: 20px;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0.8;
+            mask-image: linear-gradient(to left, rgba(0,0,0,1) 50%, rgba(0,0,0,0));
+            -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 50%, rgba(0,0,0,0));
+        }
+        .hero-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(80%) contrast(1.2);
+            transition: var(--transition);
+        }
+        .hero-image:hover img {
+            filter: grayscale(0%) contrast(1.1);
+            transform: scale(1.05);
+        }
+
+        /* MARQUEE INFINITO */
+        .marquee-container {
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-surface);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            display: flex;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: flex;
+            animation: marquee 25s linear infinite;
+        }
+        .marquee-item {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 300;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 0 3rem;
+            display: flex; align-items: center; gap: 3rem;
+            color: var(--text-muted);
+        }
+        .marquee-item i { color: var(--accent-cyan); font-size: 1.2rem; }
+        
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* SECCIÓN TRATAMIENTOS (CARDS DE CRISTAL) */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 5rem;
+        }
+        .section-header h2 {
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            line-height: 1.1;
+        }
+        .section-header p {
+            max-width: 400px;
+            color: var(--text-muted);
+            font-weight: 300;
+            text-align: right;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            backdrop-filter: blur(20px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        /* Gradiente dinámico en hover */
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .service-card:hover::after { opacity: 1; }
+        
+        .service-card * { position: relative; z-index: 1; }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--border-glow);
+            background: var(--bg-surface-hover);
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: var(--text-pure);
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--text-pure), var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, var(--accent-gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+        .service-card .explore-btn {
+            align-self: flex-start;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-cyan);
+            display: flex; align-items: center; gap: 0.5rem;
+            margin-top: auto;
+        }
+        .service-card .explore-btn i { transition: 0.3s; }
+        .service-card:hover .explore-btn i { transform: translateX(5px); }
+
+        /* SECCIÓN EXPERIENCIA (SPLIT LAYOUT MAGNÉTICO) */
+        .experience-section {
+            background: url('data:image/svg+xml;utf8,<svg opacity="0.05" xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" fill="none" stroke="%23ffffff" stroke-width="0.5"/></svg>');
+        }
+        .exp-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+        .exp-image-wrapper {
+            position: relative;
+            padding-bottom: 120%;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .exp-image-wrapper img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 1s ease;
+        }
+        .exp-image-wrapper:hover img { filter: grayscale(0%); }
+        .lux-badge {
+            position: absolute; bottom: 30px; left: 30px;
+            background: rgba(2, 3, 8, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .lux-badge h4 { font-size: 3rem; color: var(--accent-gold); line-height: 1; }
+        .lux-badge span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); }
+
+        .exp-content h2 { font-size: 3rem; margin-bottom: 2rem; line-height: 1.2; }
+        .exp-content p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem; font-weight: 300; }
+        
+        .feature-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+        .feature-item {
+            display: flex; align-items: center; gap: 1.5rem;
+            padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);
+        }
+        .feature-item i { font-size: 1.5rem; color: var(--accent-cyan); }
+        .feature-item h4 { font-family: 'Outfit'; font-size: 1.2rem; font-weight: 400; letter-spacing: 1px; }
+
+        /* CONTACTO / RESERVAS LUXURY */
+        .reservation {
+            position: relative;
+            z-index: 10;
+        }
+        .reservation-box {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 5rem 4rem;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+        }
+        .res-text h2 { font-size: 3rem; margin-bottom: 1rem; }
+        .res-text p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 3rem; font-weight: 300; }
+        
+        .contact-details { display: flex; flex-direction: column; gap: 2rem; }
+        .contact-line { display: flex; align-items: center; gap: 1rem; }
+        .contact-line i { font-size: 1.5rem; color: var(--accent-gold); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(229, 196, 148, 0.1); border-radius: 50%; }
+        .contact-line span { font-size: 1.1rem; font-weight: 300; letter-spacing: 1px; }
+
+        .lux-form {
+            display: flex; flex-direction: column; gap: 2rem;
+        }
+        .input-group { position: relative; }
+        .input-group input, .input-group select {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--text-muted);
+            padding: 1rem 0;
+            color: var(--text-pure);
+            font-size: 1.1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none; border-color: var(--accent-gold);
+        }
+        .input-group label {
+            position: absolute; top: 1rem; left: 0;
+            color: var(--text-muted);
+            font-size: 1rem; font-weight: 300;
+            pointer-events: none; transition: var(--transition);
+        }
+        .input-group input:focus ~ label, .input-group input:valid ~ label {
+            top: -10px; font-size: 0.75rem; color: var(--accent-gold);
+        }
+        .lux-form select option { background: var(--bg-base); color: var(--text-pure); }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 5rem 0 2rem;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem;
+        }
+        .footer-brand .logo { margin-bottom: 1.5rem; }
+        .footer-brand p { color: var(--text-muted); font-weight: 300; max-width: 300px; }
+        .footer-title { font-family: 'Outfit'; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-pure); margin-bottom: 2rem; }
+        .footer-links { display: flex; flex-direction: column; gap: 1rem; }
+        .footer-links a { color: var(--text-muted); font-weight: 300; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--accent-gold); }
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 2rem; border-top: 1px solid var(--border);
+            color: var(--text-muted); font-size: 0.85rem; font-weight: 300;
+        }
+        .socials { display: flex; gap: 1.5rem; }
+        .socials a { font-size: 1.5rem; transition: color 0.3s; }
+        .socials a:hover { color: var(--accent-cyan); }
+
+        /* WHATSAPP ELEGANTE */
+        .wp-lux {
+            position: fixed; bottom: 40px; right: 40px;
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.01));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-pure); font-size: 1.8rem;
+            z-index: 100;
+            transition: var(--transition);
+        }
+        .wp-lux::before {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border-radius: 50%; background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3)); z-index: -1; animation: rotating 4s linear infinite;
+        }
+        .wp-lux:hover {
+            transform: scale(1.1) translateY(-5px);
+            color: #25D366; /* Verde WhatsApp solo al hover */
+            border-color: #25D366;
+        }
+        @keyframes rotating { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-image { width: 100%; top: 0; transform: none; right: 0; mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0)); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0)); }
+            .hero-content { align-items: center; text-align: center; margin-top: 15vh; }
+            .hero-label { margin: 0 auto 1.5rem; }
+            .hero-desc { margin: 0 auto 3rem; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .section-header p { text-align: left; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .exp-grid, .reservation-box { grid-template-columns: 1fr; }
+            .exp-image-wrapper { padding-bottom: 60%; }
+            .nav-links { display: none; } /* Oculto nav aquí para simplificar demo, se podría añadir menú hamburguesa */
+        }
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+            .reservation-box { padding: 3rem 2rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .wp-lux { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 1.5rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ORBES DE LUZ AMBIENTAL -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <!-- CURSOR PERSONALIZADO -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <a href="#" class="logo custom-hover">
+            <i class="ph-light ph-tooth"></i> Sonrisa.
+        </a>
+        <nav class="nav-links">
+            <a href="#experiencia" class="custom-hover">La Clínica</a>
+            <a href="#tratamientos" class="custom-hover">Tratamientos</a>
+            <a href="#contacto" class="custom-hover">Contacto</a>
+        </nav>
+        <a href="#contacto" class="btn-luxury custom-hover" style="padding: 0.8rem 1.5rem;">Reservar cita</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Interior Clínica">
+        </div>
+        <div class="container hero-content">
+            <div>
+                <span class="hero-label reveal-text">Alta Odontología</span>
+                <h1 class="reveal-text" style="transition-delay: 0.1s;">El Arte de <br><span class="italic-gold">la Perfección</span></h1>
+                <p class="hero-desc reveal-text" style="transition-delay: 0.2s;">Más allá de la salud dental, diseñamos sonrisas únicas combinando tecnología de vanguardia y precisión artesanal en un entorno de lujo absoluto.</p>
+                <div class="reveal-text" style="transition-delay: 0.3s;">
+                    <a href="#contacto" class="btn-luxury custom-hover">Descubre la experiencia <i class="ph-light ph-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE INIFINTO -->
+    <div class="marquee-container">
+        <div class="marquee-content" id="marquee">
+            <div class="marquee-item"><i class="ph-fill ph-sparkle"></i> Escáner intraoral 3D</div>
+            <div class="marquee-item"><i class="ph-fill ph-sparkle"></i> Diseño Digital de Sonrisa</div>
+            <div class="marquee-item"><i class="ph-fill ph-sparkle"></i> Cirugía Guiada Mínimamente Invasiva</div>
+            <div class="marquee-item"><i class="ph-fill ph-sparkle"></i> Láser Odontológico Indoloro</div>
+            <div class="marquee-item"><i class="ph-fill ph-sparkle"></i> Microscopía Clínica Avanzada</div>
+            <div class="marquee-item"><i class="ph-fill ph-sparkle"></i> Ortodoncia Invisible Premium</div>
+        </div>
+    </div>
+
+    <!-- TRATAMIENTOS (CARDS) -->
+    <section id="tratamientos" class="container">
+        <div class="section-header fade-up">
+            <h2>Excelencia<br><span class="italic-gold">Clínica</span></h2>
+            <p>Protocolos vanguardistas diseñados para pacientes que exigen resultados excepcionales sin comprometer el confort.</p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- Card 1 -->
+            <div class="service-card glow-card fade-up" style="transition-delay: 0.1s;">
+                <i class="ph-light ph-aperture service-icon"></i>
+                <h3 class="serif">Diseño de Sonrisa</h3>
+                <p>Análisis facial y digital para esculpir microcarillas de porcelana ultrafinas. Transformación total en dos sesiones.</p>
+                <a href="#contacto" class="explore-btn custom-hover">Consultar <i class="ph-bold ph-caret-right"></i></a>
+            </div>
+            <!-- Card 2 -->
+            <div class="service-card glow-card fade-up" style="transition-delay: 0.2s;">
+                <i class="ph-light ph-diamonds-four service-icon"></i>
+                <h3 class="serif">Implantes Guiados</h3>
+                <p>Restitución dental inmediata con tecnología de titanio biocompatible. Precisión micrométrica sin incisiones.</p>
+                <a href="#contacto" class="explore-btn custom-hover">Consultar <i class="ph-bold ph-caret-right"></i></a>
+            </div>
+            <!-- Card 3 -->
+            <div class="service-card glow-card fade-up" style="transition-delay: 0.3s;">
+                <i class="ph-light ph-magic-wand service-icon"></i>
+                <h3 class="serif">Alineación Invisible</h3>
+                <p>Estudios cefalométricos para movimientos dentales precisos y predecibles usando plástico inteligente transparente.</p>
+                <a href="#contacto" class="explore-btn custom-hover">Consultar <i class="ph-bold ph-caret-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCIA SPLIT -->
+    <section id="experiencia" class="experience-section">
+        <div class="container exp-grid">
+            <div class="exp-content fade-up">
+                <span class="hero-label">Nuestro Ethos</span>
+                <h2 class="serif">Redefiniendo el estándar en <span class="italic-gold">Odontología</span></h2>
+                <p>Hemos eliminado todo el ruido y la ansiedad asociada a los consultorios tradicionales. En Sonrisa, cada detalle biométrico y sensorial ha sido curado para tu tranquilidad.</p>
+                <p>Nuestro equipo de doctores especialistas en estética orofacial y rehabilitación compleja se dedican en exclusiva a buscar la perfección en tu boca.</p>
+                
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="ph-light ph-shield-check"></i>
+                        <h4>Garantía de calidad europea en todos los materiales</h4>
+                    </div>
+                    <div class="feature-item">
+                        <i class="ph-light ph-headphones"></i>
+                        <h4>Aislamiento acústico y menú de sedación consciente</h4>
+                    </div>
+                    <div class="feature-item">
+                        <i class="ph-light ph-coffee"></i>
+                        <h4>Lounge privado y recuperación asistida VIP</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="exp-image-wrapper fade-up" style="transition-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1590625691456-11f49cbef0ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Experiencia VIP">
+                <div class="lux-badge">
+                    <h4 class="serif">15</h4>
+                    <span>Años de<br>Maestría</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVA VIP -->
+    <section id="contacto" class="reservation container">
+        <div class="reservation-box fade-up">
+            <div class="res-text">
+                <span class="hero-label">Invitación</span>
+                <h2 class="serif">Inicia tu <span class="italic-gold">Transformación</span></h2>
+                <p>Déjanos tus datos y nuestro "Patient Concierge" se pondrá en contacto contigo para agendar una valoración exclusiva cerrada.</p>
+                
+                <div class="contact-details mt-4">
+                    <div class="contact-line">
+                        <i class="ph-fill ph-map-pin"></i> <span>Av. Milla de Oro, 77. Madrid</span>
+                    </div>
+                    <div class="contact-line">
+                        <i class="ph-fill ph-phone-call"></i> <span>+34 900 800 111</span>
+                    </div>
+                </div>
+            </div>
+            
+            <form onsubmit="event.preventDefault(); alert('Reserva VIP enviada con éxito. Te contactaremos pronto.');" class="lux-form">
+                <div class="input-group">
+                    <input type="text" id="name" required class="custom-hover">
+                    <label for="name">Nombre Completo</label>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="phone" required class="custom-hover">
+                    <label for="phone">Teléfono Personal</label>
+                </div>
+                <div class="input-group">
+                    <select id="interest" required class="custom-hover" style="padding-top:1.5rem">
+                        <option value="" disabled selected></option>
+                        <option value="estetica">Diseño de Sonrisa VIP</option>
+                        <option value="implantes">Implantes Inmediatos</option>
+                        <option value="ortodoncia">Ortodoncia Premium</option>
+                        <option value="revision">Valoración Integral</option>
+                    </select>
+                    <label for="interest" style="top: -5px; font-size: 0.75rem; color: var(--accent-gold);">Interés Principal</label>
+                </div>
+                <button type="submit" class="btn-luxury custom-hover" style="margin-top: 1rem; justify-content: space-between;">
+                    Confirmar Solicitud <i class="ph-light ph-paper-plane-tilt"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="ph-light ph-tooth"></i> Sonrisa.
+                </a>
+                <p>Odontología arquitectónica. Devolvemos la función y perfeccionamos la estética siguiendo los más altos estándares biomédicos mundiales.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">La Clínica</h4>
+                <div class="footer-links">
+                    <a href="#" class="custom-hover">Filosofía</a>
+                    <a href="#" class="custom-hover">Instalaciones VIP</a>
+                    <a href="#" class="custom-hover">Equipo Médico</a>
+                    <a href="#" class="custom-hover">Prensa & Medios</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">Especialidades</h4>
+                <div class="footer-links">
+                    <a href="#" class="custom-hover">Carillas de Porcelana</a>
+                    <a href="#" class="custom-hover">Implantología Quirúrgica</a>
+                    <a href="#" class="custom-hover">Periodoncia Avanzada</a>
+                    <a href="#" class="custom-hover">Armonización Facial</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; 2026 Sonrisa Clinic. Todos los derechos reservados.</span>
+            <div class="socials">
+                <a href="#" class="custom-hover"><i class="ph-fill ph-instagram-logo"></i></a>
+                <a href="#" class="custom-hover"><i class="ph-fill ph-linkedin-logo"></i></a>
+                <a href="#" class="custom-hover"><i class="ph-fill ph-youtube-logo"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP EXCLUSIVO -->
+    <a href="https://wa.me/34600000000" class="wp-lux custom-hover" target="_blank" title="Concierge WhatsApp">
+        <i class="ph-bold ph-whatsapp-logo"></i>
+    </a>
+
+    <!-- SCRIPTS INTERACTIVOS -->
+    <script>
+        // 1. Custom Cursor Logic
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+        
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            
+            // Suavizamos el outline con un pequeño retraso
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        const hoverElements = document.querySelectorAll('.custom-hover, a, button, input, select');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+        });
+
+        // 2. Glow effect on cards follow mouse
+        document.querySelectorAll('.glow-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // 3. Duplicar contenido del marquee para bucle perfecto
+        const marquee = document.getElementById('marquee');
+        marquee.innerHTML += marquee.innerHTML;
+
+        // 4. Header Parallax / Sticky
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 5. Scroll Reveal Intersection Observer (Super suave)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up, .reveal-text').forEach(el => {
+            observer.observe(el);
+            
+            // Detectar si ya están en pantalla al cargar
+            if(el.getBoundingClientRect().top < window.innerHeight) {
+                setTimeout(() => el.classList.add('visible'), 200);
+            }
+        });
+    </script>
+</body>
+</html>
